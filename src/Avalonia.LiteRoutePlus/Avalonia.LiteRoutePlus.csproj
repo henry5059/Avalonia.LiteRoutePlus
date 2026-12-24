@@ -12,9 +12,9 @@
     </ItemGroup>
 
     <PropertyGroup>
-        <PackageId>LiteRoute.Avalonia</PackageId>
-        <Version>0.1.0-beta</Version>
-        <Authors>dariostrm</Authors>
+        <PackageId>LiteRoutePlus.Avalonia</PackageId>
+        <Version>0.2.0-beta</Version>
+        <Authors>henry5059</Authors>
         <Company>Open Source</Company>
         <Description>A lightweight navigation library for Avalonia UI.</Description>
 
@@ -22,7 +22,7 @@
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageIcon>icon.png</PackageIcon>
         <PackageReadmeFile>README.md</PackageReadmeFile>
-        <RepositoryUrl>https://github.com/dariostrm/Avalonia.LiteRoute</RepositoryUrl>
+        <RepositoryUrl>https://github.com/henry5059/Avalonia.LiteRoutePlus</RepositoryUrl>
 
         <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
         <IncludeSymbols>true</IncludeSymbols>

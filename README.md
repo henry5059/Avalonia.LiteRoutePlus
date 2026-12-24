@@ -177,3 +177,6 @@ You can override the following methods in your ViewModels to hook into the navig
 - `OnBecomeVisible()` - Called when the ViewModel becomes visible (navigated to or returned to)
 - `OnMoveToBackground()` - Called when the ViewModel becomes invisible (navigated away but still in the stack)
 - `OnDestroy()` - Called when the ViewModel is removed from the navigation stack and therefore destroyed
+
+## Credit to original autor: dariostrm
+https://github.com/dariostrm/Avalonia.LiteRoute
