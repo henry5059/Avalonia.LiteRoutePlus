@@ -7,7 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace BookTracker.ViewModels;
 
-public partial class BookViewModel : ViewModelBase
+public partial class BookViewModel : ViewModelNavigator
 {
     private readonly IBookRepository _bookRepository;
     

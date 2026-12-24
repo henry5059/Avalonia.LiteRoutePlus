@@ -2,16 +2,14 @@
 
 namespace Avalonia.LiteRoutePlus;
 
-public abstract class ViewModelBase : ObservableValidator, IViewModel
+public abstract class ViewModelNavigator : ObservableValidator, IViewModel
 {
-    private INavigator? _navigator;
-    
     protected internal INavigator Navigator
     {
-        get => _navigator 
+        get => field
                ?? throw new InvalidOperationException("The Navigator is not available in the constructor. " +
                                                       "Use it only after the ViewModel has been created.");
-        internal set => _navigator = value;
+        internal set;
     }
 
     public virtual void OnBecomeVisible() {}

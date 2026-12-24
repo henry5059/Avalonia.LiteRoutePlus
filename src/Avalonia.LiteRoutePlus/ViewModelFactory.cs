@@ -5,7 +5,7 @@ public class ViewModelFactory(Func<Route, IViewModel> viewModelResolver) : IView
     public IViewModel CreateViewModel(Route route, INavigator navigator)
     {
         var vm = viewModelResolver(route);
-        if (vm is ViewModelBase vmBase)
+        if (vm is ViewModelNavigator vmBase)
             vmBase.Navigator = navigator;
         return vm;
     }
