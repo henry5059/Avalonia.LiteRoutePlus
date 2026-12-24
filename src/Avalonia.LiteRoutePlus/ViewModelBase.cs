@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public abstract class ViewModelBase : ObservableValidator, IViewModel
 {

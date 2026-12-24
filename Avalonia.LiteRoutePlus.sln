@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avalonia.LiteRoute", "src\Avalonia.LiteRoute\Avalonia.LiteRoute.csproj", "{C4F1BB12-7075-413A-B903-70298B877D16}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Avalonia.LiteRoutePlus", "src\Avalonia.LiteRoutePlus\Avalonia.LiteRoutePlus.csproj", "{C4F1BB12-7075-413A-B903-70298B877D16}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9AAE243C-A85A-4AC9-8650-1C493E4705F9}"
 EndProject

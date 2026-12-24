@@ -4,11 +4,12 @@ using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
 using Avalonia.Threading;
 
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public class NavigationHost : ContentControl
 {
     private TopLevel? _topLevel;
+    private Navigator? _navigator;
 
     public static readonly StyledProperty<INavigator> NavigatorProperty = AvaloniaProperty.Register<NavigationHost, INavigator>(
         nameof(Navigator));
@@ -25,15 +26,13 @@ public class NavigationHost : ContentControl
         set => SetValue(ViewModelFactoryProperty, value);
     }
 
-    private IViewModel? _currentViewModel;
-
     public static readonly DirectProperty<NavigationHost, IViewModel?> CurrentViewModelProperty = AvaloniaProperty.RegisterDirect<NavigationHost, IViewModel?>(
         nameof(CurrentViewModel), o => o.CurrentViewModel, (o, v) => o.CurrentViewModel = v);
 
     public IViewModel? CurrentViewModel
     {
-        get => _currentViewModel;
-        set => SetAndRaise(CurrentViewModelProperty, ref _currentViewModel!, value);
+        get;
+        set => SetAndRaise(CurrentViewModelProperty, ref field!, value);
     }
 
     public static readonly StyledProperty<IPageTransition> PageTransitionProperty = AvaloniaProperty.Register<NavigationHost, IPageTransition>(
@@ -71,7 +70,7 @@ public class NavigationHost : ContentControl
     protected override void OnInitialized()
     {
         base.OnInitialized();
-        if(this.TryFindResource("ViewModelFactory", out object? factory) && factory is IViewModelFactory vmFactory)
+        if(this.TryFindResource("ViewModelFactory", out var factory) && factory is IViewModelFactory vmFactory)
         {
             ViewModelFactory = vmFactory;
         }
@@ -83,18 +82,19 @@ public class NavigationHost : ContentControl
         _topLevel = TopLevel.GetTopLevel(this);
         if (_topLevel != null)
             _topLevel.BackRequested += OnBackRequested;
-        Navigator = new Navigator(ViewModelFactory, InitialRoute);
-        SetCurrentViewModel(Navigator.CurrentEntry.ViewModel);
-        Navigator.CurrentEntryChanged += OnCurrentEntryChanged;
+        _navigator = new Navigator(ViewModelFactory, InitialRoute);
+        Navigator = _navigator;
+        _navigator.CurrentEntryChanged += OnCurrentEntryChanged;
+        // SetCurrentViewModel(Navigator.CurrentEntry.ViewModel);
+        CurrentViewModel = _navigator.CurrentEntry.ViewModel;
     }
 
     private void OnBackRequested(object? sender, RoutedEventArgs e)
     {
-        if (Navigator.CanGoBack())
-        {
-            Navigator.GoBack();
-            e.Handled = true;
-        }
+        if (!Navigator.CanGoBack()) return;
+        
+        Navigator.GoBack();
+        e.Handled = true;
     }
 
     private void OnCurrentEntryChanged(NavEntry newEntry)
@@ -105,9 +105,18 @@ public class NavigationHost : ContentControl
 
     protected override void OnDetachedFromLogicalTree(LogicalTreeAttachmentEventArgs e)
     {
-        Navigator.CurrentEntryChanged -= OnCurrentEntryChanged;
-        if (_topLevel != null)
+        if (_navigator is not null)
+        {
+            _navigator.CurrentEntryChanged -= OnCurrentEntryChanged;
+            _navigator = null;
+        }
+
+        if (_topLevel is not null)
+        {
             _topLevel.BackRequested -= OnBackRequested;
+            _topLevel = null;
+        }
+
         base.OnDetachedFromLogicalTree(e);
     }
 

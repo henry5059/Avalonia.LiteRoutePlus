@@ -1,8 +1,8 @@
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public record NavEntry(Route Route, IViewModel ViewModel)
 {
-    public NavEntryLifecycleState LifecycleState { get; private set; }
+    private NavEntryLifecycleState LifecycleState { get; set; }
     public event EventHandler<NavEntryLifecycleState>? StateChanged;
     public event EventHandler? Destroyed;
 
@@ -26,14 +26,13 @@ public record NavEntry(Route Route, IViewModel ViewModel)
     
     private void SetLifecycleState(NavEntryLifecycleState newState)
     {
-        if (LifecycleState != newState)
+        if (LifecycleState == newState) return;
+        
+        LifecycleState = newState;
+        StateChanged?.Invoke(this, newState);
+        if (newState == NavEntryLifecycleState.Destroyed)
         {
-            LifecycleState = newState;
-            StateChanged?.Invoke(this, newState);
-            if (newState == NavEntryLifecycleState.Destroyed)
-            {
-                Destroyed?.Invoke(this, EventArgs.Empty);
-            }
+            Destroyed?.Invoke(this, EventArgs.Empty);
         }
     }
 }

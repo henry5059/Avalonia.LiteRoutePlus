@@ -1,4 +1,4 @@
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public class ViewModelFactory(Func<Route, IViewModel> viewModelResolver) : IViewModelFactory
 {

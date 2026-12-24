@@ -3,7 +3,7 @@ using Avalonia.Animation.Easings;
 using Avalonia.Media;
 using Avalonia.Styling;
 
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public class ScaleTransition : IPageTransition
 {

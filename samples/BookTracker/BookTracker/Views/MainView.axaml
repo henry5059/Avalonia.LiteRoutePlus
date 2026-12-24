@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:BookTracker.ViewModels"
              xmlns:bookTracker="clr-namespace:BookTracker"
-             xmlns:liteRoute="clr-namespace:Avalonia.LiteRoute;assembly=Avalonia.LiteRoute"
+             xmlns:liteRoute="clr-namespace:Avalonia.LiteRoutePlus;assembly=Avalonia.LiteRoutePlus"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="BookTracker.Views.MainView"
              x:DataType="vm:MainViewModel"

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public class Navigator : INavigator
 {

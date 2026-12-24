@@ -1,4 +1,4 @@
-namespace Avalonia.LiteRoute;
+namespace Avalonia.LiteRoutePlus;
 
 public enum NavEntryLifecycleState
 {

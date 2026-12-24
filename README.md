@@ -2,7 +2,7 @@
 
   <img src="icon.png" alt="LiteRoute Logo" width="128" height="128" />
 
-  <h1>LiteRoute.Avalonia</h1>
+  <h1>LiteRoutePlus.Avalonia</h1>
 
   <p>
     <strong>A lightweight C#/Avalonia navigation library built to work with the CommunityToolkit.Mvvm framework.</strong>
